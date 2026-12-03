@@ -79,3 +79,10 @@ jobs:
           cargo run --quiet -p rename-engine -- polyrune
           if grep -rIil kyanite --exclude-dir=target .; then echo "old name still present"; exit 1; fi
           cargo check --workspace --all-targets
+
+  agent-docs-in-sync:
+    name: CLAUDE.md and AGENTS.md identical
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - run: cmp CLAUDE.md AGENTS.md
