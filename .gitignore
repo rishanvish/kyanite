@@ -1,0 +1,33 @@
+# Rust build output
+/target/
+**/target/
+**/*.rs.bk
+
+# Frontend / WASM build output
+/crates/tooling/kyanite_editor_ui/dist/
+**/gen/schemas/
+
+# Android build output
+*.apk
+*.aab
+*.keystore
+*.jks
+/build-out/
+
+# Local environment and secrets
+.env
+.env.*
+*.pem
+*.p12
+.claude/settings.local.json
+
+# Editor / OS noise
+.idea/
+.vscode/*
+!.vscode/extensions.json
+.DS_Store
+Thumbs.db
+
+# Headless captures and local measurements
+/out/
+*.profraw
