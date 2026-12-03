@@ -22,8 +22,8 @@ pub fn workspace_crates() -> Result<Vec<WorkspaceCrate>, String> {
     if !output.status.success() {
         return Err(String::from_utf8_lossy(&output.stderr).into_owned());
     }
-    let json: serde_json::Value =
-        serde_json::from_slice(&output.stdout).map_err(|error| format!("bad cargo metadata output: {error}"))?;
+    let json: serde_json::Value = serde_json::from_slice(&output.stdout)
+        .map_err(|error| format!("bad cargo metadata output: {error}"))?;
     let packages = json["packages"].as_array().cloned().unwrap_or_default();
     Ok(packages
         .iter()

@@ -38,7 +38,8 @@ pub fn rename_tree(
         if replaced != text {
             summary.files_edited += 1;
             if !options.dry_run {
-                fs::write(path, replaced).map_err(|error| format!("cannot write {}: {error}", path.display()))?;
+                fs::write(path, replaced)
+                    .map_err(|error| format!("cannot write {}: {error}", path.display()))?;
             }
         }
     }

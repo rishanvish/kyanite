@@ -40,7 +40,7 @@ Wave 1 — research.
 
 | # | Wave | Mission | Owned files | Result | Verification |
 |---|------|---------|-------------|--------|--------------|
-| 1 | 1 | Research: rendering stack (wgpu, winit, glam, gltf, software fallback) | docs/research/01-rendering-stack.md | running | — |
+| 1 | 1 | Research: rendering stack (wgpu, winit, glam, gltf, software fallback) | docs/research/01-rendering-stack.md | done: wgpu =30.0.2, winit =0.30.13, glam 0.34.3, gltf 1.4.1 (tooling only), png 0.18.1; WARP fallback works; multiview OK on Vulkan | window+clear, headless+MSAA+PNG, WARP, multiview Vulkan run on host; android cargo build links |
 | 2 | 1 | Research: ECS, reflection, scene format, physics, audio playback | docs/research/02-ecs-reflect-physics-audio.md | running | — |
 | 3 | 1 | Research: OpenXR, wgpu interop, Meta requirements, Android build chain | docs/research/03-openxr-android-vr.md | running | — |
 | 4 | 1 | Research: voice stack (cpal, Opus, denoise, jitter) + networking | docs/research/04-voice-network.md | running | — |

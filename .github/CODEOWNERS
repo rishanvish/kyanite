@@ -1,0 +1,13 @@
+# Code owners per crate group. Roles swap freely; this only routes reviews.
+# Dev A (VR lead): @rishanvish — Dev B (low poly / rendering lead): @omega (joins later).
+
+*                                   @rishanvish
+
+/crates/xr/                         @rishanvish
+/crates/audio/kyanite_voice/        @rishanvish
+/apps/player_android_vr/            @rishanvish
+/crates/tooling/kyanite_build/      @rishanvish
+
+/crates/graphics/                   @omega @rishanvish
+/crates/simulation/                 @omega @rishanvish
+/examples/lowpoly_scene/            @omega @rishanvish
