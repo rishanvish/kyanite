@@ -19,12 +19,18 @@ is comparable to Roblox Studio, with Kyanite's own look and names:
 
 The Studio is AI-first for the owner's own "vibe coding" use:
 
-- **Link an AI model** of the user's choice: Claude (Anthropic API), ChatGPT (OpenAI API), Kimi,
-  Gemini, or any **custom endpoint speaking the OpenAI-compatible API**. Keys come from environment
-  variables or the OS keychain, never from the repository.
+- **Link an AI coding agent CLI, not an API key**: the Studio hosts the agent CLIs the user already
+  has and is logged into — **Claude Code**, **Codex CLI**, **Gemini CLI**, **Kimi CLI** — running in
+  the open game project. Preferred integration: the **Agent Client Protocol (ACP)**, a standard
+  JSON-RPC protocol between an editor and an agent CLI (the Studio is the ACP client and renders the
+  conversation, tool calls and diffs); fallback: an embedded terminal (PTY) running the CLI as-is.
+  Exact ACP support per CLI is verified during research, not assumed.
+- **Secondary option**: direct API providers (Anthropic Messages API, OpenAI-compatible APIs, custom
+  endpoints) for users without a CLI subscription.
 - **The AI can work on everything** the Studio can do: every Studio action is a serializable,
-  undoable command (`kyanite_studio_protocol`), exposed as tools to the linked model and as an
-  **MCP server**, so external agents (Claude Code, Codex...) can drive the Studio too.
+  undoable command (`kyanite_studio_protocol`), exposed through an **MCP server** that the Studio
+  registers automatically in each linked CLI, so Claude Code / Codex / Gemini / Kimi act on the open
+  scene (create entities, move parts, run Play, read errors) in addition to editing files.
 - **Connectors to other apps** through MCP: Blender (model and export assets), Obsidian (the
   game-design notes vault the AI reads and writes), and any other MCP server.
 
@@ -38,8 +44,8 @@ The Studio is AI-first for the owner's own "vibe coding" use:
   a later option. Architecture taken from open-source dictation tools (e.g. Handy: Tauri + Rust, local
   models, push-to-talk, voice activity detection), re-implemented inside the Studio, not bundled.
 
-Foundations scope (see D10, D11): provider abstraction (Anthropic + OpenAI-compatible), Studio command
-protocol designed as tool definitions, and the ADR for connectors. Real calls to paid APIs cannot be
+Foundations scope (see D10, D11): Studio command protocol designed as MCP tools, the agent-CLI host
+design (ACP / PTY) in an ADR, and as much of the host as the budget allows. Real calls to paid APIs cannot be
 verified without the owner's keys and are reported as such.
 
 ## Later — AI model generation inside the Studio
