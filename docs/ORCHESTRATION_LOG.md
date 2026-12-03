@@ -45,6 +45,8 @@
 
 ## Current wave
 
+**PROJECT STOPPED (2026-12-03): the owner decided to move to Unity. Do not resume the waves.** Wave 5 subagents (11, 12) were stopped; their partial files were left uncommitted on the owner's disk and are not on `dev`. `checkpoint-04-runtime` is the last consistent state.
+
 Wave 5 — graphics in progress (subagents 11-12, brief E:/kyanite-toolchain/brief-wave5.md; root Cargo.toml already has graphics deps). Wave 4 integrated (checkpoint-04-runtime). After wave 5: integrate, tag checkpoint-05-graphics, then wave 6 physics FIRST (sandbox priority D13).
 Done by orchestrator: ADRs 0001–0012, kyanite_ecs facade, kyanite_app (wave 3 contracts), AGENTS.md/CLAUDE.md.
 Next: wave 5 graphics (render + lowpoly + mesh), wave 6 modules, then Studio, Android VR, examples, AI-first, docs.
