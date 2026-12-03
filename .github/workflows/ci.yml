@@ -60,6 +60,6 @@ jobs:
           targets: aarch64-linux-android
       - uses: Swatinem/rust-cache@v2
       - name: Check Android-capable crates
-        env:
-          ANDROID_NDK_HOME: ${{ env.ANDROID_NDK_LATEST_HOME }}
-        run: cargo check --target aarch64-linux-android -p kyanite_core -p kyanite_math -p kyanite_log
+        run: |
+          export ANDROID_NDK_HOME="$ANDROID_NDK_LATEST_HOME"
+          cargo check --target aarch64-linux-android -p kyanite_core -p kyanite_math -p kyanite_log
