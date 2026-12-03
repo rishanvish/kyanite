@@ -33,6 +33,8 @@
 
 23. (Follow-up message, 2026-12-03) **Usage budget rule**: stop developing when the Claude plan's weekly usage reaches ~65% (hard stop 70%); only finish small in-flight tasks, then hand off. The owner continues with Codex afterwards. Check with the app's usage tool before each wave and before launching subagents. Weekly usage was 36% at the time of this message. **Therefore: keep the repo always hand-off ready (AGENTS.md, this log, ROADMAP with next tasks).**
 
+24. (Follow-up message, 2026-12-03) Build a **sandbox map** with basic functions: run, NPCs, weapons, props (physics-sandbox style). See D13 and docs/examples/sandbox.md. Priority: right after render (wave 5) + physics (wave 6).
+
 ## Environment facts
 
 - Windows 10, Ryzen 7 5700X3D, RX 7700 XT, 32 GB RAM. SteamVR is the active OpenXR runtime.
@@ -43,7 +45,19 @@
 
 ## Current wave
 
-Wave 1 — research.
+Wave 4 — runtime crates (subagents 8–10) in progress; spike S1 (#6) and research R6 (#7) still running.
+Done by orchestrator: ADRs 0001–0012, kyanite_ecs facade, kyanite_app (wave 3 contracts), AGENTS.md/CLAUDE.md.
+Next: wave 5 graphics (render + lowpoly + mesh), wave 6 modules, then Studio, Android VR, examples, AI-first, docs.
+
+## Plan for the remaining waves (orchestrator notes)
+
+- Briefs: research preamble `E:/kyanite-toolchain/brief-common.md`, runtime-wave brief `E:/kyanite-toolchain/brief-wave4.md` (reuse/adapt for later waves: owned files, no commits by subagents, verification commands, report format).
+- Wave 4 integration: when subagents 8-10 finish: build/test/clippy/fmt/xtask whole workspace, fix, commit, push, tag `checkpoint-04-runtime`, update CHECKPOINTS.md + PR #1 body. ADR 0013 written but not yet committed (commit with wave 4).
+- Wave 5 graphics (2 agents): `kyanite_render` (wgpu 30 forward renderer, N-view contract per spike section 7 in docs/research/06, surface from `kyanite_platform::PrimaryWindow`, headless render-to-texture + PNG screenshot, WARP fallback) + `kyanite_mesh`/`kyanite_render_lowpoly` (primitives incl. Studio parts cube/sphere/cylinder/wedge/plane, flat shading, vertex colors, fog, directional light + cheap shadow, instancing; glTF import in tooling only).
+- Wave 5b (owner priority, D13): `examples/sandbox` per docs/examples/sandbox.md right after physics.
+- Wave 6 (4 agents): physics+audio (FIRST: needed by sandbox; raycasts, impulses, kinematic character controller); xr + xr_sim (port spike code from `E:/kyanite-toolchain/scratch/s1/xr_spike`, apply its 6 recommendations); net + server; cli (`kyanite new/run/check/build/explain`, `--json`, headless screenshot) + build (desktop + android-vr APK per ADR 0009, R3 script `E:/kyanite-toolchain/scratch/r3/quest_min/build-apk.sh`).
+- Wave 7 voice (1-2), wave 8 Studio (2: backend+protocol+MCP; Leptos UI+viewport), wave 9 Android VR app + guide, wave 10 examples, wave 11 AI-first (llms.txt gen, cookbook, templates incl. AGENTS.md), wave 12 reviews, wave 13 docs FR + issues + PUBLICATION.md, wave 14 AI acceptance test.
+- If usage nears 65 %: stop launching agents, integrate what exists, update RAPPORT_FONDATIONS.md, ROADMAP.md (with ready-to-run tasks for Codex), PR body, then stop.
 
 ## Subagent counter (max 50)
 
@@ -54,8 +68,11 @@ Wave 1 — research.
 | 3 | 1 | Research: OpenXR, wgpu interop, Meta requirements, Android build chain | docs/research/03-openxr-android-vr.md | done: openxr 0.22 (loaded), Vulkan-only via XR_KHR_vulkan_enable2, port ~400 lines of bevy_mod_openxr setup to wgpu 30; Gradle-free APK pipeline (aapt2/zipalign/apksigner) + vendored loader 1.1.65; minSdk 32 / target 34 | SteamVR probe run; interop type-checks win+android; signed min APK built (not run on device) |
 | 4 | 1 | Research: voice stack (cpal, Opus, denoise, jitter) + networking | docs/research/04-voice-network.md | done: cpal 0.18.2 (Voicemeeter B1 found by name), opus-rs 0.1.42 behind codec trait (C opus fallback), sonora 0.3 NS/AGC + nnnoiseless optional, earshot VAD, rubato, own jitter buffer; renet 2.0.1 + renet_netcode, postcard 1.2 | mic capture on host; per-frame CPU measured; opus interop vs libopus; android link of full set |
 | 5 | 1 | Research: Tauri, Rust/WASM frontend, viewport options, i18n | docs/research/05-editor-tauri-frontend.md | done: Tauri =2.13.0, Leptos =0.8.23 CSR + trunk 0.22.2 (wasm-bindgen =0.2.130), leptos_i18n 0.6.4; viewport (a) wgpu under transparent webview on Win/mac, streamed frames (WebView2 SharedBuffer / WebSocket) for Play & Linux | bench of 5 frame-transfer paths; overlay compositing proto at 60 fps Vulkan+DX12; 4 frameworks built |
-| 6 | 2 | Spike: real OpenXR stereo session rendered by wgpu 30 (SteamVR null driver) | scratch/s1, docs/research/06-spike-openxr-wgpu.md | running | — |
-| 7 | 1b | Research: agent CLI hosting (ACP/PTY), MCP, API clients, local dictation | docs/research/07-studio-agents-dictation.md | running | — |
+| 6 | 2 | Spike: real OpenXR stereo session rendered by wgpu 30 (SteamVR null driver) | scratch/s1, docs/research/06-spike-openxr-wgpu.md | done: REAL OpenXR stereo session (SteamVR null driver) rendered by wgpu 30, multiview + per-layer fallback, head tracking, clean exit; 0.83 ms CPU/frame; no-XR detected in ≤112 ms; steamvr.vrsettings restored byte-for-byte | run on host, readback images of both eyes checked |
+| 7 | 1b | Research: agent CLI hosting (ACP/PTY), MCP, API clients, local dictation | docs/research/07-studio-agents-dictation.md | done: ACP (agent-client-protocol 5.6.1) for Codex/Gemini/Kimi Code, PTY for Claude Code (policy), rmcp 3.12.1 MCP server, reqwest client, keyring 4.2; dictation transcribe-cpp + Parakeet v3 | crates co-build checked; Qwen3-ASR measured via Handy headless (0.32 s for 7.9 s FR on GPU) |
+| 8 | 4 | kyanite_scene: Transform/GlobalTransform, propagation, component registry, JSON scenes/prefabs, schema export | crates/runtime/kyanite_scene, docs/scene-format.md | running | — |
+| 9 | 4 | kyanite_assets: handles, loaders, AssetServer (bg + blocking), hot reload | crates/runtime/kyanite_assets | running | — |
+| 10 | 4 | kyanite_input (actions, scripted input) + kyanite_platform (winit window runner) | crates/runtime/kyanite_input, kyanite_platform | running | — |
 
 ## Wave history
 

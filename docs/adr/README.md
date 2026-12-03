@@ -18,3 +18,4 @@ French translations live in `docs/fr/adr/`.
 | 0010 | [Network stack](0010-network.md) | Accepted |
 | 0011 | [Voice chat stack](0011-voice.md) | Accepted |
 | 0012 | [Physics and audio playback](0012-physics-audio.md) | Accepted |
+| 0013 | [AI agents, MCP and dictation in the Studio](0013-studio-ai-agents.md) | Accepted |
