@@ -26,6 +26,8 @@
 
 18. (Follow-up message, 2026-12-03) **Target priorities**: (a) PC VR via SteamVR/OpenXR, (b) Meta Quest (all Quests, Meta Horizon Store), (c) flat PC games. Everything else (other headsets, consoles, web, mobile) is secondary/later. No need for one runtime that adapts to all three: **flat PC and VR can be separate apps/templates**, but **PC VR and Quest must share the same VR code path** (one VR runtime, two packagings). The engine core (ECS, scene, renderer, assets) stays shared. See D8.
 
+19. (Follow-up message, 2026-12-03) **Kyanite Studio**: the editor is a map/game-building studio with a workflow comparable to Roblox Studio (explorer, properties, part-based building with move/rotate/scale, toolbox of assets, Play/Stop, output). Plus: a **community asset marketplace** (creators opt in to publish each asset; AI moderation to block adult/18+ content), and **AI model generation** inside the Studio: Tripo and Meshy (one API request each), and an LLM connected to the Studio that builds models by scripting Blender (raw for now; maybe a trained model later). See D9.
+
 ## Environment facts
 
 - Windows 10, Ryzen 7 5700X3D, RX 7700 XT, 32 GB RAM. SteamVR is the active OpenXR runtime.
@@ -43,8 +45,8 @@ Wave 1 — research.
 | # | Wave | Mission | Owned files | Result | Verification |
 |---|------|---------|-------------|--------|--------------|
 | 1 | 1 | Research: rendering stack (wgpu, winit, glam, gltf, software fallback) | docs/research/01-rendering-stack.md | done: wgpu =30.0.2, winit =0.30.13, glam 0.34.3, gltf 1.4.1 (tooling only), png 0.18.1; WARP fallback works; multiview OK on Vulkan | window+clear, headless+MSAA+PNG, WARP, multiview Vulkan run on host; android cargo build links |
-| 2 | 1 | Research: ECS, reflection, scene format, physics, audio playback | docs/research/02-ecs-reflect-physics-audio.md | running | — |
-| 3 | 1 | Research: OpenXR, wgpu interop, Meta requirements, Android build chain | docs/research/03-openxr-android-vr.md | running | — |
+| 2 | 1 | Research: ECS, reflection, scene format, physics, audio playback | docs/research/02-ecs-reflect-physics-audio.md | done: bevy_ecs =0.20.1 standalone behind facade (fallback hecs), serde+schemars (no reflect crate), scenes = strict JSON + JSON Schema + ULID ids, rapier3d =0.36.1 (glam 0.33!), kira =0.12.6, cpal 0.18.2 | builds incl. android link; kira spatial on host; facade proto; scene-format error comparison |
+| 3 | 1 | Research: OpenXR, wgpu interop, Meta requirements, Android build chain | docs/research/03-openxr-android-vr.md | done: openxr 0.22 (loaded), Vulkan-only via XR_KHR_vulkan_enable2, port ~400 lines of bevy_mod_openxr setup to wgpu 30; Gradle-free APK pipeline (aapt2/zipalign/apksigner) + vendored loader 1.1.65; minSdk 32 / target 34 | SteamVR probe run; interop type-checks win+android; signed min APK built (not run on device) |
 | 4 | 1 | Research: voice stack (cpal, Opus, denoise, jitter) + networking | docs/research/04-voice-network.md | running | — |
 | 5 | 1 | Research: Tauri, Rust/WASM frontend, viewport options, i18n | docs/research/05-editor-tauri-frontend.md | running | — |
 
