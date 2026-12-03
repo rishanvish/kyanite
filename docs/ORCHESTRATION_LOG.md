@@ -1,0 +1,51 @@
+# Orchestration log
+
+> Resume protocol: a new session reads this file first, then `docs/DECISIONS_AUTONOMES.md`
+> and `docs/CHECKPOINTS.md`, and continues from "Current wave". The question round is over:
+> never ask the user anything again (see "User answers" below).
+
+## User answers (question round, 2026-12-03) — binding
+
+1. License: dual MIT / Apache-2.0.
+2. Repo: public, `rishanvish/kyanite`.
+3. Colleague GitHub handle `omega` (joins later): put in CODEOWNERS for low poly / rendering, create an issue "invite omega", do NOT invite now.
+4. Owner has a Meta Quest 3S, not plugged in during the session: everything simulated. Targets: Quest 3S, Quest 3, Quest 2, Quest Pro standalone (Android) + PC VR via SteamVR/OpenXR. Verify Meta's current requirements per headset; document limits instead of dropping a headset.
+5. Owner on Windows; colleague on macOS. macOS and Linux verified by CI only.
+6. Keep the name Kyanite.
+7. gh authenticated as `rishanvish`.
+8. Everything on E: (project E:\KYANITE, NDK, caches). Clean `target` at each checkpoint. If disk gets critical, clean caches and continue.
+9. Git identity local to repo: `rishanvish` / GitHub noreply address.
+10. Install anything needed from official sources, on E:.
+11. Gameplay in native Rust only. Scripting and hot reload: roadmap.
+12. Standalone: arm64 only.
+13. Owner's mic goes through Voicemeeter: on Windows the input is Voicemeeter virtual output B1. Input device selection must be clean: device list, choice by name, choice persisted. Automated tests use audio files.
+14. Multilingual: English first, French second. Code, commits, issues, PR: English. Docs: English reference + French translation (`docs/` and `docs/fr/`); README in English with link to French. Editor must be internationalized (English default, French available). This overrides the prompt's "docs in French" rule.
+15. No crates.io publication.
+16. Keep the PC awake. Windows Defender is not active.
+17. No deadline. Priorities: speed, reliability, accessibility, small games.
+
+## Environment facts
+
+- Windows 10, Ryzen 7 5700X3D, RX 7700 XT, 32 GB RAM. SteamVR is the active OpenXR runtime.
+- Rust 1.99.1 stable (MSVC). Targets added: aarch64-linux-android, wasm32-unknown-unknown.
+- Android SDK for the project: `E:\kyanite-toolchain\android-sdk` (NDK 29.0.14206865, build-tools 36.1.0, platforms 32/34).
+- E: does not record file ownership: `safe.directory` added globally for E:/KYANITE.
+- `main` protected by ruleset `protect-main` (id 28697502): no deletion, no force push, PR required. No bypass.
+
+## Current wave
+
+Wave 1 — research.
+
+## Subagent counter (max 50)
+
+| # | Wave | Mission | Owned files | Result | Verification |
+|---|------|---------|-------------|--------|--------------|
+| 1 | 1 | Research: rendering stack (wgpu, winit, glam, gltf, software fallback) | docs/research/01-rendering-stack.md | running | — |
+| 2 | 1 | Research: ECS, reflection, scene format, physics, audio playback | docs/research/02-ecs-reflect-physics-audio.md | running | — |
+| 3 | 1 | Research: OpenXR, wgpu interop, Meta requirements, Android build chain | docs/research/03-openxr-android-vr.md | running | — |
+| 4 | 1 | Research: voice stack (cpal, Opus, denoise, jitter) + networking | docs/research/04-voice-network.md | running | — |
+| 5 | 1 | Research: Tauri, Rust/WASM frontend, viewport options, i18n | docs/research/05-editor-tauri-frontend.md | running | — |
+
+## Wave history
+
+- Wave 0 (done): repo created, initial commit on `main` (README, licenses, .gitignore), `main` protected, `dev` pushed.

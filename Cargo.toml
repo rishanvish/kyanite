@@ -1,0 +1,59 @@
+# Kyanite workspace root.
+# Only the orchestrator edits this file. All third-party versions are pinned here
+# (`[workspace.dependencies]`) and crates use `dep.workspace = true`.
+
+[workspace]
+resolver = "3"
+members = [
+    "crates/foundation/*",
+    "tools/xtask",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.99"
+license = "MIT OR Apache-2.0"
+repository = "https://github.com/rishanvish/kyanite"
+authors = ["The Kyanite Engine contributors"]
+publish = false
+
+[workspace.lints.rust]
+unsafe_code = "deny"
+missing_docs = "warn"
+unused_must_use = "deny"
+
+[workspace.lints.clippy]
+all = { level = "warn", priority = -1 }
+dbg_macro = "warn"
+todo = "warn"
+unimplemented = "warn"
+print_stdout = "allow"
+
+[workspace.dependencies]
+# --- internal crates (path dependencies) ---
+kyanite_core = { path = "crates/foundation/kyanite_core" }
+kyanite_math = { path = "crates/foundation/kyanite_math" }
+kyanite_log = { path = "crates/foundation/kyanite_log" }
+
+# --- third-party (versions verified on crates.io 2026-12-03) ---
+glam = { version = "0.34.3", features = ["serde", "bytemuck"] }
+serde = { version = "1.0.229", features = ["derive"] }
+serde_json = "1.0.154"
+ron = "0.12.3"
+thiserror = "2.0.21"
+tracing = "0.1.44"
+tracing-subscriber = { version = "0.3.23", features = ["env-filter", "json", "fmt"] }
+
+[profile.dev]
+# Fast iteration: light optimisation of our code, full optimisation of dependencies
+# (wgpu, rapier, opus... are unusably slow at opt-level 0).
+opt-level = 1
+debug = "line-tables-only"
+
+[profile.dev.package."*"]
+opt-level = 3
+
+[profile.release]
+lto = "thin"
+codegen-units = 16

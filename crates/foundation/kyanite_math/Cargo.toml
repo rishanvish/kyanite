@@ -1,0 +1,20 @@
+[package]
+name = "kyanite_math"
+description = "Kyanite math: glam re-export, colors, explicit angle units, bounding volumes."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+authors.workspace = true
+publish.workspace = true
+
+[dependencies]
+glam.workspace = true
+serde.workspace = true
+
+[dev-dependencies]
+ron.workspace = true
+
+[lints]
+workspace = true
