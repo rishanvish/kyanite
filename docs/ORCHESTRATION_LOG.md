@@ -24,6 +24,8 @@
 16. Keep the PC awake. Windows Defender is not active.
 17. No deadline. Priorities: speed, reliability, accessibility, small games.
 
+18. (Follow-up message, 2026-12-03) **Target priorities**: (a) PC VR via SteamVR/OpenXR, (b) Meta Quest (all Quests, Meta Horizon Store), (c) flat PC games. Everything else (other headsets, consoles, web, mobile) is secondary/later. No need for one runtime that adapts to all three: **flat PC and VR can be separate apps/templates**, but **PC VR and Quest must share the same VR code path** (one VR runtime, two packagings). The engine core (ECS, scene, renderer, assets) stays shared. See D8.
+
 ## Environment facts
 
 - Windows 10, Ryzen 7 5700X3D, RX 7700 XT, 32 GB RAM. SteamVR is the active OpenXR runtime.
