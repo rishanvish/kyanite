@@ -15,6 +15,23 @@ is comparable to Roblox Studio, with Kyanite's own look and names:
   scale them, color them, group them.
 - Play / Stop, output console.
 
+## Now (designed in foundations) — AI assistants and connectors in the Studio
+
+The Studio is AI-first for the owner's own "vibe coding" use:
+
+- **Link an AI model** of the user's choice: Claude (Anthropic API), ChatGPT (OpenAI API), Kimi,
+  Gemini, or any **custom endpoint speaking the OpenAI-compatible API**. Keys come from environment
+  variables or the OS keychain, never from the repository.
+- **The AI can work on everything** the Studio can do: every Studio action is a serializable,
+  undoable command (`kyanite_studio_protocol`), exposed as tools to the linked model and as an
+  **MCP server**, so external agents (Claude Code, Codex...) can drive the Studio too.
+- **Connectors to other apps** through MCP: Blender (model and export assets), Obsidian (the
+  game-design notes vault the AI reads and writes), and any other MCP server.
+
+Foundations scope (see D10): provider abstraction (Anthropic + OpenAI-compatible), Studio command
+protocol designed as tool definitions, and the ADR for connectors. Real calls to paid APIs cannot be
+verified without the owner's keys and are reported as such.
+
 ## Later — AI model generation inside the Studio
 
 - Generate a 3D model from a prompt through **Tripo** or **Meshy** (one API request each, key supplied
