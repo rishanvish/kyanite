@@ -28,7 +28,17 @@ The Studio is AI-first for the owner's own "vibe coding" use:
 - **Connectors to other apps** through MCP: Blender (model and export assets), Obsidian (the
   game-design notes vault the AI reads and writes), and any other MCP server.
 
-Foundations scope (see D10): provider abstraction (Anthropic + OpenAI-compatible), Studio command
+- **Talk to the AI instead of typing (optional dictation)**, in the spirit of Wispr Flow / Handy:
+  push-to-talk in the Studio → speech-to-text → the text goes to the linked AI. Two backends:
+  a **local model hosted on the user's PC** (Whisper-family or similar open model, runs offline), or a
+  **transcription API** (OpenAI-compatible `/audio/transcriptions` endpoint, or a custom one).
+  Model loading policy chosen by the user: **on demand** (loaded on the first press, unloaded after a
+  period without use — never loaded if never used) or **keep loaded**. Microphone selection reuses the
+  voice pipeline's device-by-name choice (e.g. Voicemeeter Out B1). Spoken replies (text-to-speech) are
+  a later option. Architecture taken from open-source dictation tools (e.g. Handy: Tauri + Rust, local
+  models, push-to-talk, voice activity detection), re-implemented inside the Studio, not bundled.
+
+Foundations scope (see D10, D11): provider abstraction (Anthropic + OpenAI-compatible), Studio command
 protocol designed as tool definitions, and the ADR for connectors. Real calls to paid APIs cannot be
 verified without the owner's keys and are reported as such.
 
