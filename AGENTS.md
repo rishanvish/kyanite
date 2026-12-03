@@ -61,6 +61,9 @@ Layering (enforced): foundation ← runtime ← {graphics, simulation, network} 
 - **No allocation per frame** in hot paths. No `todo!()` / fake implementations: unimplemented = absent
   and listed in the roadmap.
 - **One way to do each thing** in the gameplay API. No opaque macros.
+- **Porting code from other engines** is allowed only from permissive licenses (MIT, Apache-2.0, BSD,
+  zlib, ISC, CC0), never GPL/LGPL or proprietary engines; list it in `THIRD_PARTY_NOTICES.md` and add a
+  `// Adapted from ...` header (decision D14).
 - **Versions** are pinned in the root `Cargo.toml` `[workspace.dependencies]`; crates use `x.workspace = true`.
 - **Deriving ECS traits inside engine crates**: add `use kyanite_ecs::bevy_ecs;` in the file
   (games get it from the prelude).
