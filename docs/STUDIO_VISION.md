@@ -25,8 +25,8 @@ The Studio is AI-first for the owner's own "vibe coding" use:
   JSON-RPC protocol between an editor and an agent CLI (the Studio is the ACP client and renders the
   conversation, tool calls and diffs); fallback: an embedded terminal (PTY) running the CLI as-is.
   Exact ACP support per CLI is verified during research, not assumed.
-- **Secondary option**: direct API providers (Anthropic Messages API, OpenAI-compatible APIs, custom
-  endpoints) for users without a CLI subscription.
+- **Or an API key, equally supported**: direct API providers (Anthropic Messages API,
+  OpenAI-compatible APIs, custom endpoints). The user chooses, per agent: subscription CLI or API.
 - **The AI can work on everything** the Studio can do: every Studio action is a serializable,
   undoable command (`kyanite_studio_protocol`), exposed through an **MCP server** that the Studio
   registers automatically in each linked CLI, so Claude Code / Codex / Gemini / Kimi act on the open
