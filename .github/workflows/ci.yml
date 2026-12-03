@@ -63,3 +63,19 @@ jobs:
         run: |
           export ANDROID_NDK_HOME="$ANDROID_NDK_LATEST_HOME"
           cargo check --target aarch64-linux-android -p kyanite_core -p kyanite_math -p kyanite_log
+
+  rename-smoke:
+    name: Engine rename smoke test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+      - name: Rename a copy of the repository and build it
+        run: |
+          sudo apt-get update && sudo apt-get install -y --no-install-recommends pkg-config libasound2-dev libudev-dev libxkbcommon-dev libwayland-dev libx11-dev
+          rsync -a --exclude target --exclude .git ./ "$RUNNER_TEMP/renamed/"
+          cd "$RUNNER_TEMP/renamed"
+          cargo run --quiet -p rename-engine -- polyrune
+          if grep -rIil kyanite --exclude-dir=target .; then echo "old name still present"; exit 1; fi
+          cargo check --workspace --all-targets

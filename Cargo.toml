@@ -7,6 +7,7 @@ resolver = "3"
 members = [
     "crates/foundation/*",
     "tools/xtask",
+    "tools/rename",
 ]
 
 [workspace.package]
