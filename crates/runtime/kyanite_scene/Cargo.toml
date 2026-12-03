@@ -1,0 +1,27 @@
+[package]
+name = "kyanite_scene"
+description = "Kyanite scenes: Transform hierarchy, component registry, strict JSON scene and prefab files."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+authors.workspace = true
+publish.workspace = true
+
+[dependencies]
+kyanite_core.workspace = true
+kyanite_math.workspace = true
+kyanite_ecs.workspace = true
+kyanite_app.workspace = true
+serde.workspace = true
+# `preserve_order`: scene objects keep the key order of the file (deterministic writer).
+serde_json = { workspace = true, features = ["preserve_order"] }
+schemars.workspace = true
+indexmap.workspace = true
+tracing.workspace = true
+# Not in the workspace yet: reports the JSON path (`entities[2].components.Transform`) of a decode error.
+serde_path_to_error = "=0.1.20"
+
+[lints]
+workspace = true

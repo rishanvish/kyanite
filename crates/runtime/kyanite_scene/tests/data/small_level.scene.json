@@ -1,0 +1,59 @@
+{
+  "$schema": "./scene.schema.json",
+  "format_version": 1,
+  "entities": [
+    {
+      "id": "world_root",
+      "name": "World",
+      "note": "Every level entity hangs under this root",
+      "components": {
+        "Transform": {
+          "position": [0.0, 0.0, 0.0],
+          "rotation_degrees": [0.0, 0.0, 0.0],
+          "scale": [1.0, 1.0, 1.0]
+        }
+      }
+    },
+    {
+      "id": "player",
+      "name": "Player",
+      "parent": "world_root",
+      "components": {
+        "Health": {
+          "current": 75.0,
+          "max": 100.0
+        },
+        "Transform": {
+          "position": [0.0, 1.0, 2.5],
+          "rotation_degrees": [0.0, 45.0, 0.0],
+          "scale": [1.0, 1.0, 1.0]
+        }
+      }
+    },
+    {
+      "id": "player_camera",
+      "name": "Camera",
+      "parent": "player",
+      "components": {
+        "Transform": {
+          "position": [0.0, 0.6, 0.0],
+          "rotation_degrees": [-10.0, 0.0, 0.0],
+          "scale": [1.0, 1.0, 1.0]
+        }
+      }
+    },
+    {
+      "id": "coin_1",
+      "name": "Coin",
+      "parent": "world_root",
+      "note": "Worth 10 points",
+      "components": {
+        "Transform": {
+          "position": [3.0, 0.5, -2.0],
+          "rotation_degrees": [0.0, 0.0, 0.0],
+          "scale": [0.5, 0.5, 0.5]
+        }
+      }
+    }
+  ]
+}

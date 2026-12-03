@@ -1,0 +1,18 @@
+[package]
+name = "kyanite_log"
+description = "Kyanite logging (human or JSON) and lightweight diagnostics (frame time statistics)."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+authors.workspace = true
+publish.workspace = true
+
+[dependencies]
+serde.workspace = true
+tracing.workspace = true
+tracing-subscriber.workspace = true
+
+[lints]
+workspace = true

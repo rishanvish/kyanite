@@ -1,0 +1,15 @@
+name: Task
+description: A unit of work, ready to be picked up by a developer or an AI agent.
+labels: ["type:task"]
+body:
+  - type: textarea
+    id: goal
+    attributes: { label: Goal, description: What and why. }
+    validations: { required: true }
+  - type: textarea
+    id: scope
+    attributes: { label: Scope, description: Crates / files concerned, what is out of scope. }
+  - type: textarea
+    id: done
+    attributes: { label: Definition of done, description: Commands that must pass, behavior to observe. }
+    validations: { required: true }

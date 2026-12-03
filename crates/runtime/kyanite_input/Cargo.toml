@@ -1,0 +1,24 @@
+[package]
+name = "kyanite_input"
+description = "Kyanite input: keyboard, mouse and gamepad state, named actions and scripted input for headless tests."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+authors.workspace = true
+publish.workspace = true
+
+[dependencies]
+kyanite_core.workspace = true
+kyanite_math.workspace = true
+kyanite_log.workspace = true
+kyanite_ecs.workspace = true
+kyanite_app.workspace = true
+serde.workspace = true
+
+[dev-dependencies]
+serde_json.workspace = true
+
+[lints]
+workspace = true
