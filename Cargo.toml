@@ -7,6 +7,7 @@ resolver = "3"
 members = [
     "crates/foundation/*",
     "crates/runtime/*",
+    "crates/graphics/*",
     "tools/xtask",
     "tools/rename",
 ]
@@ -43,6 +44,9 @@ kyanite_platform = { path = "crates/runtime/kyanite_platform" }
 kyanite_input = { path = "crates/runtime/kyanite_input" }
 kyanite_assets = { path = "crates/runtime/kyanite_assets" }
 kyanite_scene = { path = "crates/runtime/kyanite_scene" }
+kyanite_mesh = { path = "crates/graphics/kyanite_mesh" }
+kyanite_render = { path = "crates/graphics/kyanite_render" }
+kyanite_render_lowpoly = { path = "crates/graphics/kyanite_render_lowpoly" }
 
 # --- third-party (versions verified on crates.io 2026-12-03) ---
 glam = { version = "0.33.12", features = ["serde", "bytemuck", "mint"] }
@@ -59,6 +63,10 @@ winit = { version = "=0.30.13", default-features = false, features = ["rwh_06", 
 raw-window-handle = "0.6.2"
 gilrs = "0.11.2"
 notify = "9.0.0"
+wgpu = { version = "=30.0.2", default-features = false, features = ["wgsl", "std", "dx12", "vulkan", "metal", "parking_lot"] }
+bytemuck = { version = "1.25.2", features = ["derive"] }
+png = "=0.18.1"
+pollster = "1.0.3"
 tracing-subscriber = { version = "0.3.23", features = ["env-filter", "json", "fmt"] }
 
 [profile.dev]

@@ -45,7 +45,7 @@
 
 ## Current wave
 
-Wave 5 — graphics (next). Wave 4 integrated (checkpoint-04-runtime).
+Wave 5 — graphics in progress (subagents 11-12, brief E:/kyanite-toolchain/brief-wave5.md; root Cargo.toml already has graphics deps). Wave 4 integrated (checkpoint-04-runtime). After wave 5: integrate, tag checkpoint-05-graphics, then wave 6 physics FIRST (sandbox priority D13).
 Done by orchestrator: ADRs 0001–0012, kyanite_ecs facade, kyanite_app (wave 3 contracts), AGENTS.md/CLAUDE.md.
 Next: wave 5 graphics (render + lowpoly + mesh), wave 6 modules, then Studio, Android VR, examples, AI-first, docs.
 
@@ -73,6 +73,8 @@ Next: wave 5 graphics (render + lowpoly + mesh), wave 6 modules, then Studio, An
 | 8 | 4 | kyanite_scene: Transform/GlobalTransform, propagation, component registry, JSON scenes/prefabs, schema export | crates/runtime/kyanite_scene, docs/scene-format.md | done: contract met + SceneEntityNote; dep serde_path_to_error =0.1.20 | build/test (36 int + 69 doc)/clippy ok per agent |
 | 9 | 4 | kyanite_assets: handles, loaders, AssetServer (bg + blocking), hot reload | crates/runtime/kyanite_assets | done: contract met; codes KY2100-2102 | build/test/clippy/xtask ok per agent |
 | 10 | 4 | kyanite_input (actions, scripted input) + kyanite_platform (winit window runner) | crates/runtime/kyanite_input, kyanite_platform | done: contract met; KY3101-3102, KY4101; gilrs in platform | tests/clippy host+android; open_window example run on host |
+| 11 | 5 | kyanite_mesh: Mesh, parts/primitives, flat shading, glTF (feature) | crates/graphics/kyanite_mesh | running | — |
+| 12 | 5 | kyanite_render + kyanite_render_lowpoly: wgpu renderer, headless screenshot, N-view XR contract, low-poly pipeline | crates/graphics/kyanite_render, kyanite_render_lowpoly | running | — |
 
 ## Wave history
 
