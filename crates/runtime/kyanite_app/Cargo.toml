@@ -1,0 +1,18 @@
+[package]
+name = "kyanite_app"
+description = "Kyanite application: main loop, plugins, schedules, time and runners."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+authors.workspace = true
+publish.workspace = true
+
+[dependencies]
+kyanite_core.workspace = true
+kyanite_ecs.workspace = true
+kyanite_log.workspace = true
+
+[lints]
+workspace = true

@@ -67,7 +67,15 @@ Repo health [V gh API]: tauri-apps/tauri has 113k stars and 1,477 open issues, w
 | Reactivity | Fine-grained signals, no VDOM | Signals + VDOM-ish diffing | VDOM (React-like) | Fine-grained signals |
 
 ### Measured: hello counter + list, `wasm32-unknown-unknown`, release with `opt-level="z"`, `lto`, `codegen-units=1`, `panic=abort`. The size is the raw `.wasm` *before* wasm-bindgen and wasm-opt. Each framework used its own clean target dir. [V `scratch\r5\fw`]
-FW_TABLE_PLACEHOLDER
+| | Leptos 0.8.23 csr | Dioxus 0.7.10 web | Yew 0.23.0 csr | Sycamore 0.9.4 |
+|---|---|---|---|---|
+| Clean release build | 109 s | 79 s | 37 s | 35 s |
+| Incremental release build (touch main.rs) | 13 s | 11 s | 5 s | 5 s |
+| Clean debug build | 68 s | 97 s | 45 s | 52 s |
+| Incremental debug build | 2 s | <1 s | 6 s | 9 s |
+| Raw .wasm (total / without custom sections) | 1.45 MB / **543 KB** | 1.78 MB / **821 KB** | 1.26 MB / **504 KB** | 0.99 MB / **381 KB** |
+
+Caveats: other research agents were compiling on the same machine at the same time, so the timings are noisy (±30%). This is a single sample with no wasm-opt; after `wasm-opt -Oz` and gzip, expect about 3–5× smaller [B]. For an editor loaded from local disk, WASM size does not matter much (no network). The 2–9 s incremental debug rebuild is what matters for iteration. All four are acceptable. None of them is a deal-breaker on speed.
 
 ### API stability across releases
 - **Leptos:** 0.6 → 0.7 was a big rewrite (new `tachys` renderer, `signal()` API). 0.7 → 0.8 was small. The 0.9 RC says most apps need no changes. The API has been stable since early 2025 [B, release notes].

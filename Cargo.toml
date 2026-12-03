@@ -6,6 +6,7 @@
 resolver = "3"
 members = [
     "crates/foundation/*",
+    "crates/runtime/*",
     "tools/xtask",
     "tools/rename",
 ]
@@ -36,14 +37,19 @@ print_stdout = "allow"
 kyanite_core = { path = "crates/foundation/kyanite_core" }
 kyanite_math = { path = "crates/foundation/kyanite_math" }
 kyanite_log = { path = "crates/foundation/kyanite_log" }
+kyanite_ecs = { path = "crates/runtime/kyanite_ecs" }
+kyanite_app = { path = "crates/runtime/kyanite_app" }
 
 # --- third-party (versions verified on crates.io 2026-12-03) ---
-glam = { version = "0.34.3", features = ["serde", "bytemuck"] }
+glam = { version = "0.33.12", features = ["serde", "bytemuck", "mint"] }
 serde = { version = "1.0.229", features = ["derive"] }
 serde_json = "1.0.154"
 ron = "0.12.3"
 thiserror = "2.0.21"
 tracing = "0.1.44"
+bevy_ecs = { version = "=0.20.1", default-features = false, features = ["std", "multi_threaded", "async_executor"] }
+schemars = { version = "1.2.3", features = ["preserve_order"] }
+toml = "1.2.3"
 tracing-subscriber = { version = "0.3.23", features = ["env-filter", "json", "fmt"] }
 
 [profile.dev]
