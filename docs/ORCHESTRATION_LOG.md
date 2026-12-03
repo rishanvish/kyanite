@@ -45,7 +45,7 @@
 
 ## Current wave
 
-Wave 4 — runtime crates (subagents 8–10) in progress; spike S1 (#6) and research R6 (#7) still running.
+Wave 5 — graphics (next). Wave 4 integrated (checkpoint-04-runtime).
 Done by orchestrator: ADRs 0001–0012, kyanite_ecs facade, kyanite_app (wave 3 contracts), AGENTS.md/CLAUDE.md.
 Next: wave 5 graphics (render + lowpoly + mesh), wave 6 modules, then Studio, Android VR, examples, AI-first, docs.
 
@@ -70,10 +70,12 @@ Next: wave 5 graphics (render + lowpoly + mesh), wave 6 modules, then Studio, An
 | 5 | 1 | Research: Tauri, Rust/WASM frontend, viewport options, i18n | docs/research/05-editor-tauri-frontend.md | done: Tauri =2.13.0, Leptos =0.8.23 CSR + trunk 0.22.2 (wasm-bindgen =0.2.130), leptos_i18n 0.6.4; viewport (a) wgpu under transparent webview on Win/mac, streamed frames (WebView2 SharedBuffer / WebSocket) for Play & Linux | bench of 5 frame-transfer paths; overlay compositing proto at 60 fps Vulkan+DX12; 4 frameworks built |
 | 6 | 2 | Spike: real OpenXR stereo session rendered by wgpu 30 (SteamVR null driver) | scratch/s1, docs/research/06-spike-openxr-wgpu.md | done: REAL OpenXR stereo session (SteamVR null driver) rendered by wgpu 30, multiview + per-layer fallback, head tracking, clean exit; 0.83 ms CPU/frame; no-XR detected in ≤112 ms; steamvr.vrsettings restored byte-for-byte | run on host, readback images of both eyes checked |
 | 7 | 1b | Research: agent CLI hosting (ACP/PTY), MCP, API clients, local dictation | docs/research/07-studio-agents-dictation.md | done: ACP (agent-client-protocol 5.6.1) for Codex/Gemini/Kimi Code, PTY for Claude Code (policy), rmcp 3.12.1 MCP server, reqwest client, keyring 4.2; dictation transcribe-cpp + Parakeet v3 | crates co-build checked; Qwen3-ASR measured via Handy headless (0.32 s for 7.9 s FR on GPU) |
-| 8 | 4 | kyanite_scene: Transform/GlobalTransform, propagation, component registry, JSON scenes/prefabs, schema export | crates/runtime/kyanite_scene, docs/scene-format.md | running | — |
-| 9 | 4 | kyanite_assets: handles, loaders, AssetServer (bg + blocking), hot reload | crates/runtime/kyanite_assets | running | — |
-| 10 | 4 | kyanite_input (actions, scripted input) + kyanite_platform (winit window runner) | crates/runtime/kyanite_input, kyanite_platform | running | — |
+| 8 | 4 | kyanite_scene: Transform/GlobalTransform, propagation, component registry, JSON scenes/prefabs, schema export | crates/runtime/kyanite_scene, docs/scene-format.md | done: contract met + SceneEntityNote; dep serde_path_to_error =0.1.20 | build/test (36 int + 69 doc)/clippy ok per agent |
+| 9 | 4 | kyanite_assets: handles, loaders, AssetServer (bg + blocking), hot reload | crates/runtime/kyanite_assets | done: contract met; codes KY2100-2102 | build/test/clippy/xtask ok per agent |
+| 10 | 4 | kyanite_input (actions, scripted input) + kyanite_platform (winit window runner) | crates/runtime/kyanite_input, kyanite_platform | done: contract met; KY3101-3102, KY4101; gilrs in platform | tests/clippy host+android; open_window example run on host |
 
 ## Wave history
 
+- Wave 4 (done): integrated, checkpoint-04-runtime. Known issue: just_pressed can be missed by FixedUpdate (issue to fix in app/input).
+- Waves 1-3 (done): research R1-R6, spike S1, ADRs 0001-0013, ecs facade, app loop.
 - Wave 0 (done): repo created, initial commit on `main` (README, licenses, .gitignore), `main` protected, `dev` pushed.

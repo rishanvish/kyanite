@@ -40,6 +40,10 @@ cargo run -p rename-engine -- <new-name> [--dry-run]   # rename the engine every
 | | `kyanite_log` | `init_logging` (human/JSON), `FrameTimeStats` |
 | runtime | `kyanite_ecs` | **the only door to the ECS** (bevy_ecs 0.20.1 curated re-export) |
 | | `kyanite_app` | `App`, `Plugin`, schedules, `Time`, `ExitRequest`, `Runner`, `HeadlessRunner` |
+| | `kyanite_input` | `Keyboard`, `Mouse`, `Gamepads`, **`InputActions`** (the gameplay way), `ScriptedInput` (headless tests) — no winit |
+| | `kyanite_platform` | `WindowPlugin`/`WindowRunner` (winit 0.30), `PrimaryWindow` (raw handles for the renderer), `GamepadPlugin` (gilrs) |
+| | `kyanite_assets` | `Handle<T>` (serialized as path), `AssetServer` (background + blocking), `Assets<T>`, loaders, hot reload |
+| | `kyanite_scene` | `Transform` (JSON: position / rotation_degrees / scale), `GlobalTransform`, `ComponentRegistry`, JSON scenes and prefabs, schema export |
 
 Planned crates and their state are listed in `docs/ORCHESTRATION_LOG.md` and `docs/ROADMAP.md`.
 Layering (enforced): foundation ← runtime ← {graphics, simulation, network} ← audio, xr ← facade ← tooling.

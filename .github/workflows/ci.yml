@@ -62,7 +62,7 @@ jobs:
       - name: Check Android-capable crates
         run: |
           export ANDROID_NDK_HOME="$ANDROID_NDK_LATEST_HOME"
-          cargo check --target aarch64-linux-android -p kyanite_core -p kyanite_math -p kyanite_log
+          cargo check --target aarch64-linux-android -p kyanite_core -p kyanite_math -p kyanite_log -p kyanite_ecs -p kyanite_app -p kyanite_input -p kyanite_platform -p kyanite_scene -p kyanite_assets
 
   rename-smoke:
     name: Engine rename smoke test

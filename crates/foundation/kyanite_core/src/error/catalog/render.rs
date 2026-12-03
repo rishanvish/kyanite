@@ -36,6 +36,13 @@ pub const INVALID_VIEW_COUNT: ErrorInfo = ErrorInfo::new(
     "Pass between 1 and the maximum number of views reported by `RendererCapabilities::max_views`.",
 );
 
+/// The OS window or its event loop could not be created.
+pub const WINDOW_CREATION_FAILED: ErrorInfo = ErrorInfo::new(
+    4101,
+    "Window creation failed",
+    "Check that a desktop session is available (no window on a server: run with `--headless`), and that only one event loop is created per process.",
+);
+
 /// Every entry of this domain.
 pub const ALL: &[&ErrorInfo] = &[
     &NO_GPU_ADAPTER,
@@ -44,4 +51,5 @@ pub const ALL: &[&ErrorInfo] = &[
     &SHADER_COMPILATION_FAILED,
     &SCREENSHOT_FAILED,
     &INVALID_VIEW_COUNT,
+    &WINDOW_CREATION_FAILED,
 ];

@@ -1,0 +1,25 @@
+[package]
+name = "kyanite_assets"
+description = "Kyanite assets: typed handles, background loading, loaders, storage and hot reload."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+authors.workspace = true
+publish.workspace = true
+
+[dependencies]
+kyanite_core.workspace = true
+kyanite_ecs.workspace = true
+kyanite_app.workspace = true
+serde.workspace = true
+schemars.workspace = true
+tracing.workspace = true
+notify.workspace = true
+
+[dev-dependencies]
+serde_json.workspace = true
+
+[lints]
+workspace = true

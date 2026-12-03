@@ -1,0 +1,27 @@
+[package]
+name = "kyanite_platform"
+description = "Kyanite desktop platform: window and event loop (winit), keyboard/mouse/gamepad translation to kyanite_input."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+authors.workspace = true
+publish.workspace = true
+
+[dependencies]
+kyanite_core.workspace = true
+kyanite_math.workspace = true
+kyanite_log.workspace = true
+kyanite_ecs.workspace = true
+kyanite_app.workspace = true
+kyanite_input.workspace = true
+raw-window-handle.workspace = true
+
+# Desktop only: on Android (Quest) the XR runner drives frames and winit is not used.
+[target.'cfg(not(target_os = "android"))'.dependencies]
+winit.workspace = true
+gilrs.workspace = true
+
+[lints]
+workspace = true

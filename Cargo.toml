@@ -39,6 +39,10 @@ kyanite_math = { path = "crates/foundation/kyanite_math" }
 kyanite_log = { path = "crates/foundation/kyanite_log" }
 kyanite_ecs = { path = "crates/runtime/kyanite_ecs" }
 kyanite_app = { path = "crates/runtime/kyanite_app" }
+kyanite_platform = { path = "crates/runtime/kyanite_platform" }
+kyanite_input = { path = "crates/runtime/kyanite_input" }
+kyanite_assets = { path = "crates/runtime/kyanite_assets" }
+kyanite_scene = { path = "crates/runtime/kyanite_scene" }
 
 # --- third-party (versions verified on crates.io 2026-12-03) ---
 glam = { version = "0.33.12", features = ["serde", "bytemuck", "mint"] }
@@ -50,6 +54,11 @@ tracing = "0.1.44"
 bevy_ecs = { version = "=0.20.1", default-features = false, features = ["std", "multi_threaded", "async_executor"] }
 schemars = { version = "1.2.3", features = ["preserve_order"] }
 toml = "1.2.3"
+indexmap = { version = "2.14.2", features = ["serde"] }
+winit = { version = "=0.30.13", default-features = false, features = ["rwh_06", "x11", "wayland", "wayland-dlopen", "wayland-csd-adwaita"] }
+raw-window-handle = "0.6.2"
+gilrs = "0.11.2"
+notify = "9.0.0"
 tracing-subscriber = { version = "0.3.23", features = ["env-filter", "json", "fmt"] }
 
 [profile.dev]

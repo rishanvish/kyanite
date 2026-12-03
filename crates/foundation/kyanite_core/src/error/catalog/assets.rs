@@ -45,6 +45,26 @@ pub const GLTF_IMPORT_FAILED: ErrorInfo = ErrorInfo::new(
     "Re-export the model as binary glTF (`.glb`) with triangulated meshes; embedded textures are supported.",
 );
 
+// --- 2100-2199: asset server (kyanite_assets) ---
+/// An asset path is malformed or escapes the assets folder.
+pub const ASSET_PATH_INVALID: ErrorInfo = ErrorInfo::new(
+    2100,
+    "Invalid asset path",
+    "Use a path relative to the project's `assets/` folder, with forward slashes and no `..`, e.g. `models/ship.glb`.",
+);
+/// An asset was requested as a type that the loader of its extension does not produce.
+pub const ASSET_TYPE_MISMATCH: ErrorInfo = ErrorInfo::new(
+    2101,
+    "Asset requested as the wrong type",
+    "Request the asset type produced by the loader of this extension (named in the message), or register a loader for the requested type.",
+);
+/// An asset file exists but its content could not be decoded by its loader.
+pub const ASSET_DECODE_FAILED: ErrorInfo = ErrorInfo::new(
+    2102,
+    "Asset file could not be decoded",
+    "The file exists but its content is invalid for its format; fix or re-export the file.",
+);
+
 /// Every entry of this domain.
 pub const ALL: &[&ErrorInfo] = &[
     &ASSET_FILE_NOT_FOUND,
@@ -54,4 +74,7 @@ pub const ALL: &[&ErrorInfo] = &[
     &DUPLICATE_ENTITY_NAME,
     &UNKNOWN_ENTITY_REFERENCE,
     &GLTF_IMPORT_FAILED,
+    &ASSET_PATH_INVALID,
+    &ASSET_TYPE_MISMATCH,
+    &ASSET_DECODE_FAILED,
 ];
